@@ -12,5 +12,11 @@
     "household",
     "education"
   ],
-  "icon": ".claude-plugin/icon.png"
+  "icon": ".claude-plugin/icon.png",
+  "homepage": "https://nikhilmungale.github.io/arthalens/",
+  "repository": "https://github.com/nikhilmungale/arthalens",
+  "documentationUrl": "https://github.com/nikhilmungale/arthalens#readme",
+  "supportUrl": "https://github.com/nikhilmungale/arthalens/issues",
+  "privacyPolicyUrl": "https://nikhilmungale.github.io/arthalens/privacy.html",
+  "termsOfServiceUrl": "https://nikhilmungale.github.io/arthalens/terms.html"
 }
