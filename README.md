@@ -1,4 +1,11 @@
-# ArthaLens
+# ArthaLens — free household finance review for Indian families (Claude skill)
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Claude skill](https://img.shields.io/badge/Claude-skill-d0832b)](https://nikhilmungale.github.io/arthalens/)
+[![Made for India](https://img.shields.io/badge/Made%20for-Indian%20households-2e7d4f)](#the-eight-steps)
+[![Not financial advice](https://img.shields.io/badge/For%20study%20only-not%20advice-b3363f)](DISCLAIMER.md)
+
+![ArthaLens — study your household finances in eight structured steps](docs/og-image.png)
 
 **A study lens on your household's money.** *Artha* (अर्थ) means wealth and purpose. ArthaLens is an open-source skill for Claude. It reads an Indian household's own financial documents and walks it through an eight-step study. The study ends with an adviser-discussion report and a dashboard you can open offline.
 
@@ -19,7 +26,9 @@
 | 7 | **Produce the final report.** Consolidate everything into a document for the adviser discussion | 10-section report with an action plan for each time horizon |
 | 8 | **Build the dashboard** as one self-contained HTML file | A file to download, open offline and keep |
 
-See a [sample dashboard](docs/sample-dashboard.html) built from a fictional household.
+See a [sample dashboard](https://nikhilmungale.github.io/arthalens/sample-dashboard.html) built from a fictional household.
+
+**Good for:** a personal finance health check, preparing for a meeting with your financial adviser, reviewing a mutual fund portfolio in the context of the whole household, sizing an emergency fund, checking EPF, PPF and NPS alongside other savings, and stress-testing a home loan against job loss or a medical emergency.
 
 ## Your documents stay where you choose
 
@@ -89,6 +98,14 @@ plugins/arthalens/skills/arthalens/  the skill: SKILL.md, references/, scripts/,
 examples/sample-household/           fictional data for testing
 docs/                                GitHub Pages site
 ```
+
+## FAQ
+
+**Is this financial advice?** No. It is an educational study tool and not a SEBI-registered adviser. It does not recommend buying, selling or switching investments.
+
+**Where do my documents go?** Where you choose. The default is a local folder with nothing shared.
+
+**Is it free?** Yes, MIT-licensed. You need access to Claude to run it.
 
 ## Contributing
 

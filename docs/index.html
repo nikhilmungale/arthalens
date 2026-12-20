@@ -3,8 +3,46 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ArthaLens — a study lens on your household's money</title>
-<meta name="description" content="ArthaLens is an open-source Claude skill that studies an Indian household's finances from its own documents in eight steps. For study only, not financial advice.">
+<title>ArthaLens — Free Household Finance Review for Indian Families | Claude Skill</title>
+<meta name="description" content="ArthaLens is a free, open-source Claude skill that studies an Indian household's finances from its own bank statements, mutual fund CAS, EPF, PPF, NPS and loan documents in eight steps. Includes an offline dashboard. For study only, not financial advice.">
+<meta name="keywords" content="household finance review India, personal finance India, mutual fund portfolio review, financial health check, Claude skill, open source personal finance, EPF PPF NPS, emergency fund, financial advisor questions">
+<meta name="author" content="Nikhil Mungale">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://nikhilmungale.github.io/arthalens/">
+<meta name="theme-color" content="#2f6db5">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ArthaLens">
+<meta property="og:title" content="ArthaLens — a study lens on your household's money">
+<meta property="og:description" content="Free, open-source Claude skill: an eight-step review of an Indian household's finances from its own documents, with an offline dashboard. Study only, not advice.">
+<meta property="og:url" content="https://nikhilmungale.github.io/arthalens/">
+<meta property="og:image" content="https://nikhilmungale.github.io/arthalens/og-image.png">
+<meta property="og:image:width" content="1280"><meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="ArthaLens: study your household finances in eight structured steps">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ArthaLens — household finance study for Indian families">
+<meta name="twitter:description" content="Open-source Claude skill: eight steps from your own documents to an adviser-ready report and offline dashboard. Not financial advice.">
+<meta name="twitter:image" content="https://nikhilmungale.github.io/arthalens/og-image.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='28' cy='28' r='18' fill='none' stroke='%232f6db5' stroke-width='7'/%3E%3Cpath d='M41 41l14 14' stroke='%23d0832b' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"SoftwareApplication","name":"ArthaLens","applicationCategory":"FinanceApplication","operatingSystem":"Any (runs inside Claude)","description":"Open-source Claude skill for an eight-step, study-only review of an Indian household's finances from its own documents, with an offline HTML dashboard.","url":"https://nikhilmungale.github.io/arthalens/","downloadUrl":"https://github.com/nikhilmungale/arthalens/releases","codeRepository":"https://github.com/nikhilmungale/arthalens","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"author":{"@type":"Person","name":"Nikhil Mungale","url":"https://github.com/nikhilmungale"},"image":"https://nikhilmungale.github.io/arthalens/og-image.png","inLanguage":"en-IN"},
+ {"@type":"HowTo","name":"How to review your household finances with ArthaLens","step":[
+  {"@type":"HowToStep","position":1,"name":"Establish the facts","text":"Read your documents and validate a consolidated financial baseline."},
+  {"@type":"HowToStep","position":2,"name":"Understand behaviour","text":"Identify economic patterns and potential behavioural biases."},
+  {"@type":"HowToStep","position":3,"name":"Challenge recommendations","text":"Independently assess your adviser's recommendations."},
+  {"@type":"HowToStep","position":4,"name":"Understand wealth creation","text":"Examine how income, spending and savings build wealth."},
+  {"@type":"HowToStep","position":5,"name":"Test resilience","text":"Find vulnerabilities before they become financial problems."},
+  {"@type":"HowToStep","position":6,"name":"Find opportunities","text":"Identify improvements across the household financial structure."},
+  {"@type":"HowToStep","position":7,"name":"Produce the final report","text":"Consolidate findings into an adviser discussion document."},
+  {"@type":"HowToStep","position":8,"name":"Build the dashboard","text":"Create an offline HTML dashboard you can download and keep."}]},
+ {"@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"Is ArthaLens financial advice?","acceptedAnswer":{"@type":"Answer","text":"No. ArthaLens is an educational study tool. It is not a SEBI-registered investment adviser and does not recommend buying, selling or switching any investment. Discuss decisions with a SEBI-registered adviser and a chartered accountant."}},
+  {"@type":"Question","name":"Where are my financial documents stored?","acceptedAnswer":{"@type":"Answer","text":"Where you choose. By default ArthaLens reads from and writes to a local folder and shares nothing. You can instead point it at a cloud folder through a connector you already use, or attach files in the chat."}},
+  {"@type":"Question","name":"Which documents does ArthaLens use?","acceptedAnswer":{"@type":"Answer","text":"Bank and credit card statements, mutual fund CAS, broker holdings, EPF, PPF and NPS statements, fixed deposits, loan statements, insurance policies, salary slips and Form 16."}},
+  {"@type":"Question","name":"Is ArthaLens free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is open source under the MIT licence. You need access to Claude to run it."}}]}
+]}
+</script>
 <style>
 :root{--bg:#faf8f3;--ink:#1c2230;--muted:#5b6474;--line:#e4e0d6;--card:#fff;--accent:#2f6db5;--accent2:#d0832b;--warn:#b3363f;--ok:#2e7d4f}
 @media (prefers-color-scheme:dark){:root{--bg:#14171c;--ink:#e9eaed;--muted:#a2a9b5;--line:#2c313a;--card:#1c2027;--accent:#6ea2e3;--accent2:#e9a35a;--warn:#ef7d86;--ok:#5cc08f}}
@@ -46,9 +84,10 @@ a{color:var(--accent)}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>ArthaLens</b><a href="#what">What it is</a><a href="#steps">The 8 steps</a><a href="#before">Before you begin</a><a href="#privacy">Privacy</a><a href="#install">Install</a><a href="https://github.com/nikhilmungale/arthalens">GitHub</a></div></nav>
+<nav><div class="wrap"><b>ArthaLens</b><a href="#what">What it is</a><a href="#steps">The 8 steps</a><a href="#before">Before you begin</a><a href="#privacy">Privacy</a><a href="#install">Install</a><a href="#faq">FAQ</a><a href="https://github.com/nikhilmungale/arthalens">GitHub</a></div></nav>
 
 <div class="wrap">
+<main>
 <header>
   <div class="eyebrow">Open-source skill for Claude · Made for Indian households</div>
   <h1>A study lens on your household's money.</h1>
@@ -142,6 +181,20 @@ a{color:var(--accent)}
   </div>
   <p style="font:15px system-ui,sans-serif">Then start with: <code>Run ArthaLens on my documents in ~/Finance/2025-26</code>. To try it without your own data, use the fictional household in <code>examples/sample-household</code>.</p>
 </section>
+
+<section id="faq">
+  <h2>Frequently asked questions</h2>
+  <p class="sub">Short answers to what people usually ask first.</p>
+  <div class="grid2">
+    <div class="card"><h3>Is ArthaLens financial advice?</h3>No. It is an educational study tool. It is not a SEBI-registered investment adviser and does not recommend buying, selling or switching any investment.</div>
+    <div class="card"><h3>Where are my documents stored?</h3>Where you choose. By default ArthaLens reads from and writes to a local folder and shares nothing. You can instead point it at a cloud folder or attach files in the chat.</div>
+    <div class="card"><h3>Which documents does it use?</h3>Bank and card statements, mutual fund CAS, broker holdings, EPF, PPF and NPS statements, fixed deposits, loan statements, insurance policies, salary slips and Form 16.</div>
+    <div class="card"><h3>Is it free?</h3>Yes. It is open source under the MIT licence. You need access to Claude to run it.</div>
+    <div class="card"><h3>Does it work for households outside India?</h3>The steps are general, but the rules, document types and categories are written for India. Contributions for other countries are welcome.</div>
+    <div class="card"><h3>Can it review my mutual fund portfolio?</h3>It studies allocation, overlap, liquidity, cost and goal fit as part of the household picture. It does not rate or recommend specific funds.</div>
+  </div>
+</section>
+</main>
 </div>
 
 <footer><div class="wrap">
