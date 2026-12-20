@@ -44,28 +44,19 @@ Run the steps in order. After each step, show the user a short summary, save tha
 
 Read a step's reference file at the start of that step, not before.
 
-## Tools in this skill
+## How the numbers are worked out
 
-- `scripts/ingest.py` — reads CSV or XLSX statement exports from the configured folder, maps columns, de-duplicates, masks identifiers and writes one canonical ledger (`ledger.csv`).
-- `scripts/categorise.py` — tags each transaction with a category, group and flow type using `config/category_rules.yaml`, and lists untagged rows for the user to confirm.
-- `scripts/metrics.py` — computes the Step 1 baseline metrics from the ledger plus a holdings file.
-- `scripts/scenarios.py` — the long-run household model used in Steps 4 and 5 (wealth paths, stress tests, small-change levers).
-- `scripts/build_dashboard.py` — writes the Step 8 dashboard as one HTML file with all data and code inside it (no internet needed to open it).
+`references/computations.md` is the method for every calculation. It covers:
+- building the ledger from statement exports;
+- masking identifiers and removing duplicates;
+- tagging transactions with `config/category_rules.yaml`;
+- the Step 1 metrics;
+- the long-run scenario model used in Steps 4 and 5;
+- the layout of the Step 8 dashboard.
 
-Typical run (paths relative to this skill folder; `WORK` is a scratch folder inside the output destination):
+Follow it exactly, so that every run computes the same figures the same way. Do the work in code with the tools available in the session, such as a spreadsheet, a data tool or a notebook. Never estimate figures in prose. Keep the working files (ledger, holdings, metrics, scenarios) in a scratch folder inside the output destination, and delete them at the end unless the user wants to keep them.
 
-```bash
-python scripts/ingest.py --input <documents folder> --output WORK/ledger.csv
-python scripts/categorise.py --ledger WORK/ledger.csv --rules config/category_rules.yaml [--overrides WORK/overrides.csv]
-python scripts/metrics.py --ledger WORK/ledger.csv --holdings WORK/holdings.csv --out WORK
-python scripts/scenarios.py --metrics WORK/metrics.json --config <user config> --out WORK --emi-end-year <year>
-# Claude writes WORK/findings.json from Steps 3, 5, 6 and 7 (schema in build_dashboard.py)
-python scripts/build_dashboard.py --from-workdir WORK <output>/arthalens-dashboard.html
-```
-
-`templates/report-outline.md` is the skeleton for the Step 7 report; `templates/holdings-template.csv` shows the holdings format. Try everything first on `examples/sample-household` in the repository.
-
-Run scripts with Python 3.9+. They need only `pandas`, `openpyxl` and `pyyaml`. Install any that are missing.
+`templates/report-outline.md` is the skeleton for the Step 7 report. `references/data-model.md` defines the ledger and holdings formats.
 
 PDF statements: extract tables with the available PDF tools, check the totals against the statement's own closing balance, then save them as CSV before ingesting. Ask for the password of a protected PDF; never guess one, and never store it.
 

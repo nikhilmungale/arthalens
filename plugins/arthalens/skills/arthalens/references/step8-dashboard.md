@@ -2,8 +2,8 @@
 
 **Goal:** one HTML file the user can download, open offline in any browser, and keep.
 
-1. Collect the canonical numbers from `outputs/index.md` and the step outputs into `dashboard_data.json` (see the schema at the top of `scripts/build_dashboard.py`).
-2. Run `python scripts/build_dashboard.py dashboard_data.json arthalens-dashboard.html`.
+1. Collect the canonical numbers from `outputs/index.md` and the step outputs.
+2. Build one HTML file following the specification in `computations.md` (section 5).
 3. The file embeds all data and code. It loads nothing from the internet and sends nothing anywhere.
 4. Sections: headline figures · monthly money in vs spending · spending mix · asset allocation and holdings · advisor-recommendation verdicts · health scorecard · stress scenarios · opportunities and action plan · disclaimer.
 5. Mask identifiers. Put the dashboard where `outputs.destination` says. Create a shareable page only if `sharing.mode` allows it.

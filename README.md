@@ -78,23 +78,26 @@ Then say: *"Run ArthaLens on my documents in ~/Finance/2025-26."*
 
 ## Try it on sample data
 
+The skill itself is instructions only. It does every calculation by the method in [`references/computations.md`](plugins/arthalens/skills/arthalens/references/computations.md). For a local run, or to check its numbers, the same method is also available as optional Python tools in [`tools/`](tools/README.md):
+
 ```bash
 pip install pandas openpyxl pyyaml
 python examples/sample-household/make_sample.py
-S=plugins/arthalens/skills/arthalens
-python $S/scripts/ingest.py --input examples/sample-household/statements --output work/ledger.csv
-python $S/scripts/categorise.py --ledger work/ledger.csv --rules $S/config/category_rules.yaml
-python $S/scripts/metrics.py --ledger work/ledger.csv --holdings examples/sample-household/holdings.csv --out work
-python $S/scripts/scenarios.py --metrics work/metrics.json --config examples/sample-household/sample.config.yaml --out work --emi-end-year 2038
+S=plugins/arthalens/skills/arthalens; T=tools/scripts
+python $T/ingest.py --input examples/sample-household/statements --output work/ledger.csv
+python $T/categorise.py --ledger work/ledger.csv --rules $S/config/category_rules.yaml
+python $T/metrics.py --ledger work/ledger.csv --holdings examples/sample-household/holdings.csv --out work
+python $T/scenarios.py --metrics work/metrics.json --config examples/sample-household/sample.config.yaml --out work --emi-end-year 2038
 cp examples/sample-household/findings.json work/
-python $S/scripts/build_dashboard.py --from-workdir work work/dashboard.html
+python $T/build_dashboard.py --from-workdir work work/dashboard.html
 ```
 
 ## Repository layout
 
 ```
 .claude-plugin/marketplace.json      Claude Code marketplace entry
-plugins/arthalens/skills/arthalens/  the skill: SKILL.md, references/, scripts/, config/, templates/
+plugins/arthalens/skills/arthalens/  the skill: SKILL.md, references/, config/, templates/ (text only)
+tools/                               optional Python tools that implement the same method
 examples/sample-household/           fictional data for testing
 docs/                                GitHub Pages site
 ```
