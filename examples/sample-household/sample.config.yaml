@@ -1,0 +1,2 @@
+household: {members: [{name: Self, age: 41}]}
+assumptions: {nominal_return: 0.10, inflation: 0.055, pay_growth: 0.07, spend_growth: 0.07}

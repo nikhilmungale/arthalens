@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ArthaLens — a study lens on your household's money</title>
+<meta name="description" content="ArthaLens is an open-source Claude skill that studies an Indian household's finances from its own documents in eight steps. For study only, not financial advice.">
+<style>
+:root{--bg:#faf8f3;--ink:#1c2230;--muted:#5b6474;--line:#e4e0d6;--card:#fff;--accent:#2f6db5;--accent2:#d0832b;--warn:#b3363f;--ok:#2e7d4f}
+@media (prefers-color-scheme:dark){:root{--bg:#14171c;--ink:#e9eaed;--muted:#a2a9b5;--line:#2c313a;--card:#1c2027;--accent:#6ea2e3;--accent2:#e9a35a;--warn:#ef7d86;--ok:#5cc08f}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Georgia,'Iowan Old Style','Palatino Linotype',serif}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .wrap{display:flex;gap:18px;align-items:center;padding-top:12px;padding-bottom:12px;font:14px system-ui,sans-serif;flex-wrap:wrap}
+nav b{font-size:16px;margin-right:auto}nav a{color:var(--muted);text-decoration:none}nav a:hover{color:var(--ink)}
+header{padding:72px 0 40px}
+.eyebrow{font:600 13px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--accent2)}
+h1{font-size:clamp(36px,6vw,58px);line-height:1.08;margin:10px 0 18px;font-weight:600}
+.lede{font-size:21px;color:var(--muted);max-width:720px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px;font:15px system-ui,sans-serif}
+.btn{padding:10px 18px;border-radius:8px;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--card)}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.notice{margin:8px 0 40px;padding:18px 22px;border:1px solid var(--line);border-left:5px solid var(--warn);background:var(--card);border-radius:10px;font:15px/1.6 system-ui,sans-serif}
+.notice b{color:var(--warn)}
+section{padding:44px 0;border-top:1px solid var(--line)}
+h2{font-size:30px;margin:0 0 8px;font-weight:600}.sub{color:var(--muted);margin:0 0 26px;font-size:17px}
+h3{font:600 17px system-ui,sans-serif;margin:0 0 6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:720px){.grid2{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;font:15px/1.6 system-ui,sans-serif}
+.card ul{margin:8px 0 0;padding-left:20px}.card li{margin:4px 0}
+.is h3{color:var(--ok)}.isnt h3{color:var(--warn)}
+ol.steps{list-style:none;padding:0;margin:0;display:grid;gap:14px;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:54px 1fr;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;font:15px/1.6 system-ui,sans-serif}
+ol.steps li::before{content:counter(s);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;font:700 18px system-ui,sans-serif}
+ol.steps .out{color:var(--muted);font-size:14px;margin-top:4px}
+ol.prep{font:16px/1.7 system-ui,sans-serif;padding-left:22px}ol.prep li{margin:10px 0}ol.prep b{display:block}
+table{width:100%;border-collapse:collapse;font:14px/1.5 system-ui,sans-serif;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600}
+code,pre{font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace}
+pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow:auto}
+.flow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font:14px system-ui,sans-serif;margin:8px 0 18px}
+.flow span{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 10px}.flow i{color:var(--muted);font-style:normal}
+footer{padding:40px 0 60px;color:var(--muted);font:14px/1.6 system-ui,sans-serif;border-top:1px solid var(--line)}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>ArthaLens</b><a href="#what">What it is</a><a href="#steps">The 8 steps</a><a href="#before">Before you begin</a><a href="#privacy">Privacy</a><a href="#install">Install</a><a href="https://github.com/nikhilmungale/arthalens">GitHub</a></div></nav>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Open-source skill for Claude · Made for Indian households</div>
+  <h1>A study lens on your household's money.</h1>
+  <p class="lede"><em>Artha</em> (अर्थ) means wealth and purpose. ArthaLens reads your household's own statements, holdings and policies. It walks you through eight structured steps: from establishing the facts to a report you can take to your adviser, plus a dashboard you can keep offline.</p>
+  <div class="cta">
+    <a class="btn primary" href="#install">Get the skill</a>
+    <a class="btn" href="sample-dashboard.html">See a sample dashboard</a>
+    <a class="btn" href="https://github.com/nikhilmungale/arthalens">View source</a>
+  </div>
+</header>
+
+<div class="notice"><b>For study only — not financial advice.</b> ArthaLens is an educational tool. It is not a SEBI-registered investment adviser or research analyst, and nor are its authors or Claude. It does not tell you what to buy, sell or switch. Use what it produces to understand your finances and to ask better questions. Make decisions with a SEBI-registered adviser and a chartered accountant.</div>
+
+<section id="what">
+  <h2>What this exercise is — and is not</h2>
+  <p class="sub">Read this first. It sets the right expectations.</p>
+  <div class="grid2">
+    <div class="card is"><h3>✓ What ArthaLens is</h3><ul>
+      <li>A <b>structured study</b> of your own finances, based on your own documents.</li>
+      <li>A way to see your <b>real</b> savings rate, spending pattern, debt load, liquidity and allocation, with every number labelled as actual, estimate or assumption.</li>
+      <li>An <b>independent check</b> on advice you have received, done even-handedly: sound recommendations are kept, weak ones are questioned.</li>
+      <li>A set of <b>stress tests</b> showing what would break first in a job loss, a medical emergency or a market fall.</li>
+      <li>A <b>discussion document</b> and an offline <b>dashboard</b> to take to your adviser.</li>
+      <li><b>Private by default.</b> It works from a folder you choose, and nothing is shared unless you say so.</li>
+    </ul></div>
+    <div class="card isnt"><h3>✕ What ArthaLens is not</h3><ul>
+      <li><b>Not investment, tax, legal or insurance advice</b>, and not a substitute for a SEBI-registered adviser or a CA.</li>
+      <li><b>Not a stock or fund picker.</b> It will not tell you to switch because something did well recently.</li>
+      <li><b>Not a forecast.</b> Projections are illustrations under stated assumptions, shown as ranges.</li>
+      <li><b>Not a trading or payments tool.</b> It never moves money, places orders or changes accounts.</li>
+      <li><b>Not a source of truth on current rules.</b> Tax and regulatory rules change, and it asks you to verify them.</li>
+      <li><b>Not better than its inputs.</b> Missing or wrong documents lead to wrong conclusions.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="steps">
+  <h2>The eight steps</h2>
+  <p class="sub">Each step builds on the one before. ArthaLens keeps a single set of numbers so that every output agrees.</p>
+  <div class="flow"><span>Your documents</span><i>→</i><span>Validated baseline</span><i>→</i><span>Behaviour · Advice · Wealth · Resilience · Opportunities</span><i>→</i><span>Report</span><i>→</i><span>Dashboard</span></div>
+  <ol class="steps">
+    <li><div><h3>Establish the facts</h3>Reads the documents you share, from a local folder or a cloud folder you choose, or from files you attach. It builds one ledger and a holdings snapshot, removes double counting and checks totals. Then it computes your savings rate, investment rate, fixed and variable spending, debt-to-income, liquidity runway and asset allocation.<div class="out">You get: a consolidated household profile, inconsistencies found, and a prioritised list of missing information.</div></div></li>
+    <li><div><h3>Understand behaviour</h3>Looks at your money through economic lenses: life cycle, permanent income, precautionary saving, real purchasing power and opportunity cost. It tests for behavioural patterns such as inertia, mental accounting and lifestyle creep. A pattern is called a bias only when the evidence supports it.<div class="out">You get: an assessment of economics and behaviour, with evidence, alternative explanations and the money at stake.</div></div></li>
+    <li><div><h3>Challenge recommendations</h3>Puts each of your adviser's recommendations through ten questions: goal fit, assumptions, risks, costs, tax, simpler alternatives and confidence. It then classifies each as validate, refine, reassess or insufficient data.<div class="out">You get: a validation matrix and evidence-based questions for your adviser.</div></div></li>
+    <li><div><h3>Understand wealth creation</h3>Shows how income, spending and saving have turned into wealth, and what continuing the same pattern would build. It also shows the effect of small changes: saving 2–5% more, saving part of each raise, cutting idle cash.<div class="out">You get: trends, a scenario table and the levers that matter most.</div></div></li>
+    <li><div><h3>Test resilience</h3>Builds a liquidity ladder and a bare-bones monthly budget. It then tests income stopping for 6, 12 and 18 months, high inflation, a medical emergency, a family expense, an equity fall and several shocks at once.<div class="out">You get: what breaks first, the order in which assets would have to be sold, recommended buffers and mitigation priorities.</div></div></li>
+    <li><div><h3>Find opportunities</h3>Looks beyond fund selection: idle cash, fund duplication, EPF/PPF/NPS, tax efficiency, goal timing, concentration, insurance gaps and commitments that hold you back. Each item is sorted by impact and effort, with its trade-offs.<div class="out">You get: an impact/effort matrix and a list of what <em>not</em> to change.</div></div></li>
+    <li><div><h3>Produce the final report</h3>Consolidates everything into a 10-section discussion document. The action plan covers 0–3 months, 3–12 months, 1–3 years and 3–10 years. Each action states what changes, why, the benefit, the downside, its dependencies and how success is measured.<div class="out">You get: a professional report for your adviser meeting, and optionally a short slide summary.</div></div></li>
+    <li><div><h3>Build the dashboard</h3>Packs the key indicators into one HTML file that works offline: spending, investment, advice verdicts, health scorecard, stress tests, opportunities and the action plan. It loads nothing from the internet and sends nothing anywhere.<div class="out">You get: <a href="sample-dashboard.html">a dashboard like this sample</a> to download and keep.</div></div></li>
+  </ol>
+</section>
+
+<section id="before">
+  <h2>Before you begin</h2>
+  <p class="sub">Half an hour of preparation makes the study far more accurate.</p>
+  <ol class="prep">
+    <li><b>Gather 12 months of documents.</b>Bank and credit card statements (CSV or Excel exports are best), mutual fund CAS from CAMS/KFintech or MF Central, broker holdings, EPF passbook, PPF and NPS statements, FD details, loan statements, salary slips, Form 16 or AIS, and every insurance policy: term, health, top-up and employer group cover.</li>
+    <li><b>Put them in one folder you control.</b>A local folder is simplest and most private. If you keep them in the cloud, use one dedicated folder so ArthaLens reads only what it needs.</li>
+    <li><b>Deal with passwords.</b>Remove PDF passwords first, or be ready to type them yourself when asked. ArthaLens never stores them.</li>
+    <li><b>Check what you are sharing.</b>Remove anything unrelated. Ask family members before including their documents.</li>
+    <li><b>Write down your context.</b>Goals and their timing, dependants, expected large expenses, job stability, and the property and gold values you want counted.</li>
+    <li><b>Collect the advice you want reviewed.</b>Your adviser's deck, email or notes, with amounts and dates.</li>
+    <li><b>Decide where outputs go and who sees them.</b>Choose a local folder, a cloud folder or the chat only, and a sharing mode: private (default), artifact or cloud folder.</li>
+    <li><b>Set aside time and expect questions.</b>ArthaLens will ask you to confirm unclear transactions and missing figures. Your answers are labelled "user-stated".</li>
+    <li><b>Read the disclaimer, and plan the adviser conversation.</b>The output is a starting point for a discussion, not a decision.</li>
+  </ol>
+</section>
+
+<section id="privacy">
+  <h2>Privacy and storage, your way</h2>
+  <p class="sub">ArthaLens settles these choices before it opens a single file.</p>
+  <table>
+    <tr><th>Setting</th><th>Options</th><th>Default</th></tr>
+    <tr><td>Where documents are read from</td><td>Local folder · cloud folder through a connector you already use (Google Drive, OneDrive, Dropbox, Box) · files attached in the chat</td><td>Local folder</td></tr>
+    <tr><td>Where outputs are written</td><td>Local folder · cloud folder · chat only</td><td><code>./arthalens-output</code></td></tr>
+    <tr><td>Sharing</td><td><code>private</code> — no links · <code>artifact</code> — private page you can choose to share · <code>cloud-folder</code></td><td><code>private</code></td></tr>
+    <tr><td>Identifiers</td><td>Account, card, PAN, Aadhaar and folio numbers masked on ingest</td><td>Always on</td></tr>
+    <tr><td>Memory</td><td>No statements, balances, identifiers or passwords are saved to Claude's memory</td><td>Always on</td></tr>
+  </table>
+  <p style="font:15px system-ui,sans-serif;color:var(--muted)">Set these once in <code>arthalens.config.yaml</code> (copy the example in the skill's <code>config/</code> folder), or answer the questions at the start of a run. Reading from the cloud happens only through a connector you have set up yourself, and only in the folder you name.</p>
+</section>
+
+<section id="install">
+  <h2>Install</h2>
+  <p class="sub">Free and open source under the MIT licence.</p>
+  <div class="grid2">
+    <div class="card"><h3>Claude Code</h3>Add the repository as a plugin marketplace, then install:
+      <pre>/plugin marketplace add nikhilmungale/arthalens
+/plugin install arthalens@arthalens</pre></div>
+    <div class="card"><h3>Claude apps (web, desktop)</h3>Download <code>arthalens.skill</code> from the <a href="https://github.com/nikhilmungale/arthalens/releases">latest release</a>. Upload it as a custom skill in the app's settings, if your plan and organisation allow custom skills.</div>
+  </div>
+  <p style="font:15px system-ui,sans-serif">Then start with: <code>Run ArthaLens on my documents in ~/Finance/2025-26</code>. To try it without your own data, use the fictional household in <code>examples/sample-household</code>.</p>
+</section>
+</div>
+
+<footer><div class="wrap">
+  <p><b>Disclaimer.</b> ArthaLens is provided for education and self-study. It is not investment, tax, legal or insurance advice, and it is not a solicitation to buy or sell any security. Its authors and Claude are not SEBI-registered investment advisers or research analysts. Projections are illustrative. Rules change, so verify current rules with official sources (Income Tax Department, RBI, SEBI, EPFO, PFRDA, IRDAI). Consult a SEBI-registered investment adviser and a chartered accountant before acting. Software provided "as is" under the MIT licence.</p>
+  <p>Created by Nikhil Mungale · <a href="https://github.com/nikhilmungale/arthalens">github.com/nikhilmungale/arthalens</a></p>
+</div></footer>
+</body>
+</html>

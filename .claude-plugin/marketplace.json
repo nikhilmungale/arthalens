@@ -1,0 +1,18 @@
+{
+  "name": "arthalens",
+  "owner": { "name": "Nikhil Mungale" },
+  "metadata": {
+    "description": "ArthaLens — a study-only, eight-step review of an Indian household's finances from its own documents.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "arthalens",
+      "source": "./plugins/arthalens",
+      "description": "Eight-step household finance study for Indian families: baseline, behaviour, advisor review, wealth creation, resilience, opportunities, final report and an offline HTML dashboard. Educational only, not advice.",
+      "version": "0.1.0",
+      "license": "MIT",
+      "keywords": ["personal-finance", "india", "household", "mutual-funds", "education"]
+    }
+  ]
+}

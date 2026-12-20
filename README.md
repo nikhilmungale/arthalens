@@ -1,0 +1,99 @@
+# ArthaLens
+
+**A study lens on your household's money.** *Artha* (अर्थ) means wealth and purpose. ArthaLens is an open-source skill for Claude. It reads an Indian household's own financial documents and walks it through an eight-step study. The study ends with an adviser-discussion report and a dashboard you can open offline.
+
+> **For study only, not advice.** ArthaLens helps you understand your finances and prepare better questions for a SEBI-registered adviser. It does not tell you what to buy or sell. See [DISCLAIMER.md](DISCLAIMER.md).
+
+**Project page:** https://nikhilmungale.github.io/arthalens/ (once GitHub Pages is enabled)
+
+## The eight steps
+
+| # | Step | You get |
+|---|---|---|
+| 1 | **Establish the facts.** Read the documents from local or cloud storage, then build and check a consolidated baseline | Household profile, metrics, inconsistencies, list of missing information |
+| 2 | **Understand behaviour.** Find economic patterns and possible behavioural biases, each tested against the evidence | Assessment of economics and behaviour |
+| 3 | **Challenge recommendations.** Assess your adviser's plan independently | Matrix of what to validate, refine or reassess, plus questions for the adviser |
+| 4 | **Understand wealth creation.** See how income, spending and saving build wealth | Trends, scenarios, effect of small changes |
+| 5 | **Test resilience.** Model job loss, inflation, medical and family shocks, and market falls | What breaks first, buffers, mitigation priorities |
+| 6 | **Find opportunities** across the whole household structure | Impact/effort matrix and a list of what *not* to change |
+| 7 | **Produce the final report.** Consolidate everything into a document for the adviser discussion | 10-section report with an action plan for each time horizon |
+| 8 | **Build the dashboard** as one self-contained HTML file | A file to download, open offline and keep |
+
+See a [sample dashboard](docs/sample-dashboard.html) built from a fictional household.
+
+## Your documents stay where you choose
+
+ArthaLens asks before reading anything. You choose:
+
+- **Source:**
+  - a local folder (recommended);
+  - a cloud folder, reached through a connector you already use (Google Drive, OneDrive, Dropbox, Box);
+  - files you attach in the chat.
+- **Outputs:** a local folder, a cloud folder, or the chat only.
+- **Sharing:**
+  - `private` (the default): no links or published pages;
+  - `artifact`;
+  - `cloud-folder`.
+
+ArthaLens masks identifiers such as account, card, PAN and Aadhaar numbers when it reads them in. Nothing is saved to Claude's memory, except non-sensitive preferences if you ask for that. To set all of this up front, copy [`config/arthalens.config.example.yaml`](plugins/arthalens/skills/arthalens/config/arthalens.config.example.yaml).
+
+## Install
+
+**Claude Code (plugin marketplace)**
+
+```
+/plugin marketplace add nikhilmungale/arthalens
+/plugin install arthalens@arthalens
+```
+
+**Claude apps (claude.ai, desktop):** download `arthalens.skill` from the [latest release](https://github.com/nikhilmungale/arthalens/releases). Then upload it as a custom skill in the app's settings, if your plan and organisation allow custom skills. Menu names vary, so check Anthropic's help centre.
+
+**Manual:** copy `plugins/arthalens/skills/arthalens` into `~/.claude/skills/`.
+
+Then say: *"Run ArthaLens on my documents in ~/Finance/2025-26."*
+
+## Before you begin
+
+1. Collect these documents:
+   - 12 months of bank and card statements (CSV or XLSX exports work best);
+   - your mutual fund CAS;
+   - broker holdings;
+   - EPF, PPF and NPS statements;
+   - loan statements;
+   - insurance policies;
+   - salary slips and Form 16.
+2. Put them in **one folder** you control. Remove passwords from PDFs, or be ready to type them in yourself.
+3. Write down your goals, your dependants and any advice you want reviewed.
+4. Decide where outputs go and whether anything may be shared.
+5. Read the disclaimer. Plan to discuss conclusions with a SEBI-registered adviser.
+
+## Try it on sample data
+
+```bash
+pip install pandas openpyxl pyyaml
+python examples/sample-household/make_sample.py
+S=plugins/arthalens/skills/arthalens
+python $S/scripts/ingest.py --input examples/sample-household/statements --output work/ledger.csv
+python $S/scripts/categorise.py --ledger work/ledger.csv --rules $S/config/category_rules.yaml
+python $S/scripts/metrics.py --ledger work/ledger.csv --holdings examples/sample-household/holdings.csv --out work
+python $S/scripts/scenarios.py --metrics work/metrics.json --config examples/sample-household/sample.config.yaml --out work --emi-end-year 2038
+cp examples/sample-household/findings.json work/
+python $S/scripts/build_dashboard.py --from-workdir work work/dashboard.html
+```
+
+## Repository layout
+
+```
+.claude-plugin/marketplace.json      Claude Code marketplace entry
+plugins/arthalens/skills/arthalens/  the skill: SKILL.md, references/, scripts/, config/, templates/
+examples/sample-household/           fictional data for testing
+docs/                                GitHub Pages site
+```
+
+## Contributing
+
+Issues and pull requests are welcome, especially for bank statement formats, category rules and corrections to Indian rules. Never include real personal data in an issue, test or pull request.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).

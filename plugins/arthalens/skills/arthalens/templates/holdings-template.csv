@@ -1,0 +1,6 @@
+asset,asset_class,owner,value,cost,as_of,source,liquidity_tier
+Example Flexi Cap Fund - Direct Growth,Indian equity,self,0,0,YYYY-MM-DD,CAS,2
+Employee Provident Fund,Retirement (EPF/PPF/NPS),self,0,,YYYY-MM-DD,EPF passbook,3
+Savings account,Cash,self,0,,YYYY-MM-DD,Bank statement,0
+Fixed deposit,Debt & deposits,self,0,0,YYYY-MM-DD,Bank,1
+Home loan outstanding,Loan,self,-0,,YYYY-MM-DD,Lender,3

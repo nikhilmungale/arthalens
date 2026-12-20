@@ -1,0 +1,8 @@
+{
+  "name": "arthalens",
+  "version": "0.1.0",
+  "description": "Eight-step, study-only review of an Indian household's finances from its own documents, kept local by default.",
+  "author": { "name": "Nikhil Mungale" },
+  "license": "MIT",
+  "keywords": ["personal-finance", "india", "household", "education"]
+}

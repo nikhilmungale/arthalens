@@ -1,0 +1,75 @@
+# ArthaLens configuration
+# Copy this file to arthalens.config.yaml next to your documents and edit it.
+# Nothing here is sent anywhere by ArthaLens itself; it only tells Claude where to read and write.
+
+documents:
+  # Where your financial documents live: local | cloud | upload
+  source: local
+  # local: absolute path to a folder on your computer
+  local_path: ~/Documents/household-finance/statements
+  # cloud: which connected service and which folder (only used when source: cloud)
+  cloud:
+    provider: google_drive        # google_drive | onedrive | dropbox | box
+    folder: "Household Finance/Statements"
+  # Which kinds of file to read. Remove any you do not want included.
+  include:
+    - bank_statements             # savings and current accounts
+    - credit_card_statements
+    - mutual_fund_cas             # CAMS / KFintech consolidated account statement
+    - broker_holdings             # Zerodha, Groww, etc.
+    - epf_ppf_nps_statements
+    - fixed_deposits_rds
+    - salary_slips_form16
+    - insurance_policies          # term, health, top-up
+    - loan_statements
+    - asset_tracker               # your own spreadsheet of assets, if any
+    - advisor_recommendations     # the plan you want challenged in Step 3
+
+outputs:
+  # Where ArthaLens writes its work: local | cloud | chat
+  destination: local
+  local_path: ./arthalens-output
+  # Formats for the step outputs and final report: markdown | docx | pdf
+  report_format: markdown
+  # The Step 8 dashboard is always a single offline HTML file.
+
+sharing:
+  # private      : outputs stay where you put them; no pages or links are created
+  # artifact     : Claude may create private pages you can choose to share
+  # cloud-folder : outputs are written to the cloud folder and follow its sharing
+  mode: private
+
+privacy:
+  mask_identifiers: true          # account, card, PAN, Aadhaar, folio numbers -> last 4 digits only
+  include_family_members: ask     # ask | yes | no
+  delete_working_copies: true     # remove intermediate copies at the end of the run
+
+household:
+  members:
+    - role: self
+      age: null
+    - role: spouse
+      age: null
+    - role: child
+      age: null
+  dependants: []                  # e.g. parents you support
+  city: null
+  tax_regime: new                 # new | old
+  employer_benefits:
+    epf: true
+    nps_offered: unknown          # yes | no | unknown
+    group_health_cover: null      # amount in INR
+    group_life_cover: null
+
+assumptions:
+  # Used by the long-run model in Steps 4 and 5. Change them to test your own view.
+  nominal_return: 0.10
+  inflation: 0.055
+  pay_growth: 0.07
+  spend_growth: 0.07
+  model_years: 17
+
+currency: INR
+period:
+  start: null                     # e.g. 2025-11-01; default is the last 12 months of data
+  end: null

@@ -1,0 +1,13 @@
+asset,asset_class,owner,value,cost,as_of,source,liquidity_tier
+Zen Flexi Cap Fund - Direct Growth,Indian equity,self,1450000,1100000,2026-03-31,CAS,2
+Zen Nifty 50 Index Fund - Direct Growth,Indian equity,self,820000,690000,2026-03-31,CAS,2
+Orbit Midcap Fund - Direct Growth,Indian equity,self,610000,450000,2026-03-31,CAS,2
+Global Tech Fund of Fund - Direct,Foreign equity,self,240000,200000,2026-03-31,CAS,2
+Employee Provident Fund,Retirement (EPF/PPF/NPS),self,2150000,,2026-03-31,EPF passbook,3
+Public Provident Fund,Retirement (EPF/PPF/NPS),self,980000,,2026-03-31,Bank,3
+Fixed deposit,Debt & deposits,self,300000,300000,2026-03-31,Bank,1
+Savings account,Cash,self,410000,,2026-03-31,Bank,0
+Gold jewellery (user estimate),Gold & alternatives,spouse,600000,,2026-03-31,User,3
+Apartment (user estimate),Property,joint,11000000,,2026-03-31,User,3
+Home loan outstanding,Loan,self,-5400000,,2026-03-31,Lender,3
+Car loan outstanding,Loan,self,-420000,,2026-03-31,Lender,3

@@ -1,0 +1,50 @@
+# Rules that tag each transaction. The first matching rule wins.
+# match: case-insensitive substrings looked for in the narration/description.
+# Rules for money-in flows (income, refund, invest_in) only match credits; debt and invest_out only match debits.
+# A spend rule that matches a credit is recorded as a refund.
+# flow: income | spend | invest_out | invest_in | debt | transfer | tax | refund
+# group: Essentials | Lifestyle | Travel | Housing & loans | Savings & investment | Income | Other
+
+rules:
+  - {match: [salary, sal credit, payroll], category: Salary, group: Income, flow: income}
+  - {match: [bonus, incentive], category: Bonus, group: Income, flow: income}
+  - {match: [interest credit, int credit, int.pd, int pd, sb interest], category: Interest, group: Income, flow: income}
+  - {match: [income tax refund, itr refund, cpc refund], category: Tax refund, group: Income, flow: refund}
+  - {match: [dividend], category: Dividend, group: Income, flow: income}
+
+  - {match: [home loan, hl emi, housing loan], category: Home loan EMI, group: Housing & loans, flow: debt}
+  - {match: [car loan, auto loan, vehicle loan], category: Car loan EMI, group: Housing & loans, flow: debt}
+  - {match: [loan emi, emi], category: Other EMI, group: Housing & loans, flow: debt}
+
+  - {match: [sip, mutual fund, bse star, nse mf, cams, kfintech, groww, coin by zerodha], category: Mutual fund purchase, group: Savings & investment, flow: invest_out}
+  - {match: [redemption, mf redemption], category: Mutual fund redemption, group: Savings & investment, flow: invest_in}
+  - {match: [zerodha, upstox, broker, nsdl, cdsl], category: Brokerage transfer, group: Savings & investment, flow: invest_out}
+  - {match: [ppf], category: PPF, group: Savings & investment, flow: invest_out}
+  - {match: [nps], category: NPS, group: Savings & investment, flow: invest_out}
+  - {match: [recurring deposit, rd inst, rd installment], category: Recurring deposit, group: Savings & investment, flow: invest_out}
+  - {match: [fd booking, fixed deposit, td booking], category: Fixed deposit, group: Savings & investment, flow: invest_out}
+  - {match: [fd closure, fd maturity, rd maturity], category: Deposit maturity, group: Savings & investment, flow: invest_in}
+
+  - {match: [credit card payment, card bill, cc payment, card payment, bill desk cc, cred], category: Card bill payment, group: Other, flow: transfer}
+  - {match: [to parents, parents, family support], category: Family support, group: Essentials, flow: spend}
+  - {match: [self transfer, own account, sweep], category: Own-account transfer, group: Other, flow: transfer}
+
+  - {match: [school, tuition, fees, academy], category: Education, group: Essentials, flow: spend}
+  - {match: [electricity, bescom, water, gas, broadband, airtel, jio, vodafone, act fibernet], category: Utilities, group: Essentials, flow: spend}
+  - {match: [bigbasket, grocery, dmart, more retail, supermarket, zepto, blinkit, instamart], category: Groceries, group: Essentials, flow: spend}
+  - {match: [pharmacy, apollo, medplus, hospital, clinic, diagnostic, 1mg, pharmeasy], category: Health, group: Essentials, flow: spend}
+  - {match: [insurance, premium, lic, niva, star health, hdfc ergo, icici lombard], category: Insurance premium, group: Essentials, flow: spend}
+  - {match: [maid, househelp, house help, help salary, driver salary, cook], category: Household help, group: Essentials, flow: spend}
+  - {match: [petrol, fuel, hpcl, bpcl, indian oil, shell], category: Fuel, group: Essentials, flow: spend}
+  - {match: [rent], category: Rent, group: Essentials, flow: spend}
+  - {match: [maintenance, society], category: Home maintenance, group: Essentials, flow: spend}
+
+  - {match: [swiggy, zomato, restaurant, cafe, eatsure], category: Dining & delivery, group: Lifestyle, flow: spend}
+  - {match: [amazon, flipkart, myntra, ajio, nykaa, croma], category: Shopping, group: Lifestyle, flow: spend}
+  - {match: [netflix, prime video, hotstar, spotify, youtube premium, apple.com], category: Subscriptions, group: Lifestyle, flow: spend}
+  - {match: [uber, ola, rapido], category: Local transport, group: Lifestyle, flow: spend}
+  - {match: [bookmyshow, pvr, inox], category: Entertainment, group: Lifestyle, flow: spend}
+
+  - {match: [makemytrip, goibibo, indigo, air india, vistara, akasa, irctc, hotel, airbnb, oyo, cleartrip, yatra], category: Travel, group: Travel, flow: spend}
+
+default: {category: Untagged, group: Other, flow: spend}
