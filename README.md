@@ -13,7 +13,7 @@
 
 > **For study only, not advice.** ArthaLens helps you understand your finances and prepare better questions for a SEBI-registered adviser. It does not tell you what to buy or sell. See [DISCLAIMER.md](DISCLAIMER.md).
 
-**Project page:** https://nikhilmungale.github.io/arthalens/ (once GitHub Pages is enabled)
+**Project page:** https://nikhilmungale.github.io/arthalens/ · **Privacy:** [Privacy policy](https://nikhilmungale.github.io/arthalens/privacy.html) · **Terms:** [Terms of use](https://nikhilmungale.github.io/arthalens/terms.html) · **Support:** [GitHub Issues](https://github.com/nikhilmungale/arthalens/issues)
 
 ## The eight steps
 
@@ -127,6 +127,10 @@ docs/                                GitHub Pages site
 ## Contributing
 
 Issues and pull requests are welcome, especially for bank statement formats, category rules and corrections to Indian rules. Never include real personal data in an issue, test or pull request.
+
+## Privacy
+
+See the [Privacy policy](https://nikhilmungale.github.io/arthalens/privacy.html) and the [Data handling](#data-handling) section above.
 
 ## Licence
 
