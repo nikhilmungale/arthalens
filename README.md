@@ -48,6 +48,18 @@ ArthaLens asks before reading anything. You choose:
 
 ArthaLens masks identifiers such as account, card, PAN and Aadhaar numbers when it reads them in. Nothing is saved to Claude's memory, except non-sensitive preferences if you ask for that. To set all of this up front, copy [`config/arthalens.config.example.yaml`](plugins/arthalens/skills/arthalens/config/arthalens.config.example.yaml).
 
+## Data handling
+
+| What | Where it goes | How long |
+|---|---|---|
+| Your documents (statements, CAS, policies, salary slips) | **Read** from the location you choose: a local folder, a cloud folder through **your own** connector (Google Drive, OneDrive, Dropbox or Box), or files attached in the chat | Not copied or moved; left where they are |
+| Working files (ledger, holdings, metrics, scenarios) | A scratch folder inside **your** output location | Deleted at the end of a run unless you ask to keep them |
+| Final outputs (report, dashboard): these contain personal financial data, with account, card, PAN, Aadhaar and folio numbers masked | **Your** output location: a local folder, your cloud folder, or the chat | Kept until you delete them |
+| Web searches used to check current tax and regulatory rules | The search tool in your Claude session | The search queries contain **no** personal data |
+| Claude's memory | Not used for statements, balances, identifiers or passwords | — |
+
+ArthaLens has no servers, accounts, analytics or telemetry of its own, and it declares no connectors. It uses only the storage connector you already have and name, and it sends nothing to any other service. Claude's processing of your conversation is governed by [Anthropic's privacy policy](https://www.anthropic.com/legal/privacy) and your Claude plan. See also the [privacy policy](https://nikhilmungale.github.io/arthalens/privacy.html).
+
 ## Install
 
 **Claude Code (plugin marketplace)**
