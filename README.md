@@ -1,3 +1,5 @@
+<img src="docs/icon.png" alt="ArthaLens logo" width="96" align="right">
+
 # ArthaLens — free household finance review for Indian families (Claude skill)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
