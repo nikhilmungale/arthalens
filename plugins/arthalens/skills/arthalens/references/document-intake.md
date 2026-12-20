@@ -17,5 +17,5 @@
 
 **Tips**
 - Prefer CSV/XLSX exports. For PDFs, extract tables and reconcile to the closing balance before use.
-- Statements are often password-protected. Ask the user to unlock them or type the password themselves; never store it.
+- Statements are often password-protected. Ask the user to save an unlocked copy themselves. Never ask for or accept a password.
 - Mask identifiers on ingest. Never write full account, card, PAN, Aadhaar or folio numbers into any output.

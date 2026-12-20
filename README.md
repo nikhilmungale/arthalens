@@ -85,7 +85,7 @@ Then say: *"Run ArthaLens on my documents in ~/Finance/2025-26."*
    - loan statements;
    - insurance policies;
    - salary slips and Form 16.
-2. Put them in **one folder** you control. Remove passwords from PDFs, or be ready to type them in yourself.
+2. Put them in **one folder** you control. Remove passwords from PDFs yourself first: ArthaLens never asks for or accepts passwords.
 3. Write down your goals, your dependants and any advice you want reviewed.
 4. Decide where outputs go and whether anything may be shared.
 5. Read the disclaimer. Plan to discuss conclusions with a SEBI-registered adviser.

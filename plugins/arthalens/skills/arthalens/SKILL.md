@@ -58,7 +58,7 @@ Follow it exactly, so that every run computes the same figures the same way. Do 
 
 `templates/report-outline.md` is the skeleton for the Step 7 report. `references/data-model.md` defines the ledger and holdings formats.
 
-PDF statements: extract tables with the available PDF tools, check the totals against the statement's own closing balance, then save them as CSV before ingesting. Ask for the password of a protected PDF; never guess one, and never store it.
+PDF statements: extract tables with the available PDF tools, check the totals against the statement's own closing balance, then save them as CSV before ingesting. If a PDF is password-protected, ask the user to remove the password themselves and share an unlocked copy. Never ask for, accept, guess or store any password, PIN, OTP or login.
 
 ## Standards for every step
 
@@ -79,6 +79,8 @@ PDF statements: extract tables with the available PDF tools, check the totals ag
 - Upload, share or publish documents or outputs beyond what `sharing.mode` allows.
 - Keep copies of documents after the run unless the user asks.
 - Store identifiers, passwords or full statements in memory.
+- Ask for, accept or use any password, PIN, OTP, API key or login, or sign in to any bank, broker or government portal.
+- Send documents or outputs to any service other than the storage location the user chose.
 
 ## Closing every deliverable
 
